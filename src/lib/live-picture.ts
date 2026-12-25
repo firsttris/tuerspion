@@ -34,6 +34,7 @@ export type PictureState = 'loading' | 'playing' | 'failed'
 /** Plays the door into the video while the page is visible: in the background it only costs battery */
 export const useLivePicture = (video: RefObject<HTMLVideoElement | null>, enabled: boolean) => {
   const [state, setState] = useState<PictureState>('loading')
+  const [sound, setSound] = useState<MediaStream | null>(null)
   useEffect(() => {
     if (!enabled) return
     let end = () => {}
@@ -57,6 +58,7 @@ export const useLivePicture = (video: RefObject<HTMLVideoElement | null>, enable
       peer.ontrack = ({ track }) => {
         stream.addTrack(track)
         if (video.current) video.current.srcObject = stream
+        if (track.kind === 'audio') setSound(new MediaStream([track]))
       }
       peer.onconnectionstatechange = () => {
         if (['failed', 'disconnected', 'closed'].includes(peer.connectionState)) retry()
@@ -79,5 +81,5 @@ export const useLivePicture = (video: RefObject<HTMLVideoElement | null>, enable
       end()
     }
   }, [video, enabled])
-  return state
+  return { state, sound }
 }

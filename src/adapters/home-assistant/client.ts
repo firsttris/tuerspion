@@ -78,7 +78,7 @@ export const connectHomeAssistant = (options: HomeAssistantOptions) => {
   }
 
   const lost = () => {
-    if (ready) options.onProblem?.('connection to Home Assistant lost')
+    if (ready && !stopped) options.onProblem?.('connection to Home Assistant lost')
     ready = false
     for (const call of pending.values()) call.reject(new Error('connection to Home Assistant lost'))
     pending.clear()

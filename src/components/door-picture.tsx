@@ -1,6 +1,7 @@
 import { Volume2, VolumeX } from 'lucide-react'
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useRef } from 'react'
 import { cn } from '~/lib/cn'
+import { useDoorSound } from '~/lib/door-sound'
 import { useLivePicture } from '~/lib/live-picture'
 import { m } from '~/paraglide/messages.js'
 
@@ -31,12 +32,12 @@ export const PictureFrame = ({
   </div>
 )
 
-/** Muted at first: browsers only play sound after a tap. `quiet` while talking, against echo */
+/** Silent at first: browsers only play sound after a tap */
 export const LivePicture = ({ quiet }: { quiet: boolean }) => {
   const video = useRef<HTMLVideoElement>(null)
-  const state = useLivePicture(video, true)
-  const [sound, setSound] = useState(false)
-  const Icon = sound ? Volume2 : VolumeX
+  const { state, sound } = useLivePicture(video, true)
+  const { on, toggle } = useDoorSound(sound, quiet)
+  const Icon = on ? Volume2 : VolumeX
   return (
     <>
       <video
@@ -45,7 +46,7 @@ export const LivePicture = ({ quiet }: { quiet: boolean }) => {
         className="block aspect-[4/3] w-full object-contain"
         autoPlay
         playsInline
-        muted={!sound || quiet}
+        muted
       />
       {state === 'playing' ? null : (
         <p role="status" className="absolute inset-0 grid place-items-center text-white/80">
@@ -54,12 +55,12 @@ export const LivePicture = ({ quiet }: { quiet: boolean }) => {
       )}
       <button
         type="button"
-        aria-pressed={sound}
+        aria-pressed={on}
         className="absolute right-3 bottom-3 flex min-h-11 items-center gap-2 rounded-full bg-black/60 px-4 text-sm text-white"
-        onClick={() => setSound(!sound)}
+        onClick={toggle}
       >
         <Icon size={18} aria-hidden="true" />
-        {sound ? m.sound_on() : m.sound_off()}
+        {on ? m.sound_on() : m.sound_off()}
       </button>
     </>
   )
