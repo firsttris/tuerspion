@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HealthzRouteImport } from './routes/healthz'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SetupRouteImport } from './routes/setup'
 import { Route as ApiLiveRouteImport } from './routes/api/live'
+import { Route as ApiWebrtcRouteImport } from './routes/api/webrtc'
+import { Route as SnapshotNameRouteImport } from './routes/snapshot/$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +28,110 @@ const HealthzRoute = HealthzRouteImport.update({
   path: '/healthz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiLiveRoute = ApiLiveRouteImport.update({
   id: '/api/live',
   path: '/api/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWebrtcRoute = ApiWebrtcRouteImport.update({
+  id: '/api/webrtc',
+  path: '/api/webrtc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnapshotNameRoute = SnapshotNameRouteImport.update({
+  id: '/snapshot/$name',
+  path: '/snapshot/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
+  '/login': typeof LoginRoute
+  '/settings': typeof SettingsRoute
+  '/setup': typeof SetupRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/webrtc': typeof ApiWebrtcRoute
+  '/snapshot/$name': typeof SnapshotNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
+  '/login': typeof LoginRoute
+  '/settings': typeof SettingsRoute
+  '/setup': typeof SetupRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/webrtc': typeof ApiWebrtcRoute
+  '/snapshot/$name': typeof SnapshotNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
+  '/login': typeof LoginRoute
+  '/settings': typeof SettingsRoute
+  '/setup': typeof SetupRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/webrtc': typeof ApiWebrtcRoute
+  '/snapshot/$name': typeof SnapshotNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/healthz' | '/api/live'
+  fullPaths:
+    | '/'
+    | '/healthz'
+    | '/login'
+    | '/settings'
+    | '/setup'
+    | '/api/live'
+    | '/api/webrtc'
+    | '/snapshot/$name'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/healthz' | '/api/live'
-  id: '__root__' | '/' | '/healthz' | '/api/live'
+  to:
+    | '/'
+    | '/healthz'
+    | '/login'
+    | '/settings'
+    | '/setup'
+    | '/api/live'
+    | '/api/webrtc'
+    | '/snapshot/$name'
+  id:
+    | '__root__'
+    | '/'
+    | '/healthz'
+    | '/login'
+    | '/settings'
+    | '/setup'
+    | '/api/live'
+    | '/api/webrtc'
+    | '/snapshot/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HealthzRoute: typeof HealthzRoute
+  LoginRoute: typeof LoginRoute
+  SettingsRoute: typeof SettingsRoute
+  SetupRoute: typeof SetupRoute
   ApiLiveRoute: typeof ApiLiveRoute
+  ApiWebrtcRoute: typeof ApiWebrtcRoute
+  SnapshotNameRoute: typeof SnapshotNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +150,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HealthzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/live': {
       id: '/api/live'
       path: '/api/live'
       fullPath: '/api/live'
       preLoaderRoute: typeof ApiLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/webrtc': {
+      id: '/api/webrtc'
+      path: '/api/webrtc'
+      fullPath: '/api/webrtc'
+      preLoaderRoute: typeof ApiWebrtcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/snapshot/$name': {
+      id: '/snapshot/$name'
+      path: '/snapshot/$name'
+      fullPath: '/snapshot/$name'
+      preLoaderRoute: typeof SnapshotNameRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +198,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HealthzRoute: HealthzRoute,
+  LoginRoute: LoginRoute,
+  SettingsRoute: SettingsRoute,
+  SetupRoute: SetupRoute,
   ApiLiveRoute: ApiLiveRoute,
+  ApiWebrtcRoute: ApiWebrtcRoute,
+  SnapshotNameRoute: SnapshotNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

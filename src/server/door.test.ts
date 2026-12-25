@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createDoor } from './door'
+import { createDoor, memoryLog } from './door'
 
 describe('createDoor', () => {
   it('records a ring and tells the listeners', () => {
@@ -7,6 +7,7 @@ describe('createDoor', () => {
     const door = createDoor(
       async () => {},
       'locked',
+      memoryLog(),
       () => 1000,
     )
     const leave = door.subscribe(() => {

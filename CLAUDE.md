@@ -19,7 +19,8 @@ Base details on the sources, not on memory:
 ## Safety
 
 - The door only moves on a person's action in the app. No automation, no retry after an error.
-- A door command needs a fresh passkey check, not just a session, and is logged.
+- A door command needs a signed-in person and is logged with their name. Passkeys as a second check
+  before opening are planned.
 - Home Assistant's token and the Tapo password stay on the server.
 
 ## Code style

@@ -1,33 +1,47 @@
 // The one door of this process: its state, what happened, and who wants to hear about changes.
-import '@tanstack/react-start/server-only'
 import { canCommand, type DoorAction, type LockState } from '~/core/door'
-
-export type Activity = { id: number; at: number; kind: 'ring' | DoorAction; ok: boolean }
+import type { Activity } from '~/db/store'
 
 /** Moves the lock; rejects when it did not work */
 export type LockDriver = (action: DoorAction) => Promise<void>
 
-const KEEP = 50
+export type ActivityLog = {
+  add: (entry: Omit<Activity, 'id'>) => void
+  recent: () => Activity[]
+}
 
-export const createDoor = (drive: LockDriver, initial: LockState, now: () => number = Date.now) => {
+/** For the demo and the tests */
+export const memoryLog = (): ActivityLog => {
+  let entries: readonly Activity[] = []
+  return {
+    add: (entry) => {
+      entries = [{ ...entry, id: (entries[0]?.id ?? 0) + 1 }, ...entries].slice(0, 50)
+    },
+    recent: () => [...entries],
+  }
+}
+
+export const createDoor = (
+  drive: LockDriver,
+  initial: LockState,
+  log: ActivityLog = memoryLog(),
+  now: () => number = Date.now,
+) => {
   const listeners = new Set<() => void>()
   let lock = initial
-  let activity: readonly Activity[] = []
   let lastRing: number | null = null
-  let nextId = 1
   let busy = false
 
   const changed = () => {
     for (const listener of listeners) listener()
   }
-  const record = (kind: Activity['kind'], ok = true) => {
-    activity = [{ id: nextId, at: now(), kind, ok }, ...activity].slice(0, KEEP)
-    nextId += 1
+  const record = (kind: Activity['kind'], ok = true, person: string | null = null) => {
+    log.add({ at: now(), kind, ok, person })
     changed()
   }
 
   return {
-    view: () => ({ lock, activity, lastRing, now: now() }),
+    view: () => ({ lock, activity: log.recent(), lastRing, now: now() }),
     setLock: (state: LockState) => {
       if (state === lock) return
       lock = state
@@ -38,16 +52,16 @@ export const createDoor = (drive: LockDriver, initial: LockState, now: () => num
       record('ring')
     },
     /** One command at a time, tried once; false when the lock refused or was not ready */
-    command: async (action: DoorAction): Promise<boolean> => {
+    command: async (action: DoorAction, person: string | null = null): Promise<boolean> => {
       if (busy || !canCommand(lock)) return false
       busy = true
       try {
         await drive(action)
         if (action === 'open') lastRing = null
-        record(action)
+        record(action, true, person)
         return true
       } catch {
-        record(action, false)
+        record(action, false, person)
         return false
       } finally {
         busy = false

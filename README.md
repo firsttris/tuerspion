@@ -4,15 +4,26 @@ A door page for the phone: someone rings, the phone gets a message, one tap show
 lets you talk and opens the door. Self-hosted, for Tapo doorbells behind an H200 hub, with Home
 Assistant.
 
-> **Early days.** The page runs as a demo with a simulated door. It refuses to start without the demo
-> until there is a sign-in, because anyone in the network could open the door.
+> **Early days.** Sign-in, settings and the page work. Live picture, talking and the lock are written
+> and tested against stand-ins, but not yet proven on a real door.
 
-| Part | State |
+## Setup
+
+One container, on the host's network (WebRTC needs port 8555 in the LAN), behind a proxy with HTTPS:
+browsers only hand out the microphone on a secure page. See [docker/Dockerfile](docker/Dockerfile).
+
+| Variable | Meaning |
 |---|---|
-| Page for the phone: talk button, slide to open, lock and unlock, recent events | works in the demo |
-| Talk through the doorbell's speaker (`src/adapters/tapo`) | written, tested against a simulated hub |
-| Ring signal and door lock through Home Assistant (`src/adapters/home-assistant`) | written, tested against a simulated server |
-| Sign-in with passkeys, message on the phone, live picture through go2rtc | next |
+| `TUERSPION_URL` | where the phones open the app |
+| `HOME_ASSISTANT_URL` | default `http://localhost:8123` |
+| `RING_ENTITY`, `LOCK_ENTITY` | the doorbell's binary sensor and the lock |
+| `NOTIFY_SERVICES` | phones to tell, comma-separated: `mobile_app_my_phone` |
+| `TAPO_HUB`, `TAPO_DEVICE_ID` | the hub's address and the doorbell's id behind it |
+| `HOST`, `PORT`, `WEBRTC_PORT`, `DATA_DIR` | `0.0.0.0`, `8095`, `8555`, `/data` |
+| `TUERSPION_DEMO` | `1`: a simulated door without sign-in |
+
+The first visit asks for the setup code from the log. The Home Assistant token and the Tapo password
+are entered on the settings page and never leave the server again.
 
 ## Development
 

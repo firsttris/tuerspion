@@ -4,6 +4,8 @@ import { getRuntime } from '~/server/runtime'
 
 export const Route = createFileRoute('/api/live')({
   server: {
-    handlers: { GET: ({ request }) => eventStream(getRuntime().door.subscribe, request.signal) },
+    handlers: {
+      GET: ({ request }) => eventStream(getRuntime().current().door.subscribe, request.signal),
+    },
   },
 })
