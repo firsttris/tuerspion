@@ -76,5 +76,8 @@
   "settings_home_assistant_use": "Ring signal, message and door lock",
   "settings_doorbell": "Tapo doorbell",
   "settings_doorbell_use": "Live picture and talking",
-  "sound_volume": "Volume"
+  "sound_volume": "Volume",
+  "light_on": "Light on",
+  "light_off": "Light off",
+  "light_failed": "The light does not respond."
 }

@@ -8,7 +8,7 @@ import type { Config } from '~/config'
 import { isRing, lockStateOf } from '~/core/door'
 import type { Db } from '~/db/client'
 import { addActivity, recentActivity } from '~/db/store'
-import { createDoor } from './door'
+import { createDoor, type LightDriver } from './door'
 import type { Log } from './log'
 import { loadSecrets } from './secrets'
 import { createTalkLine } from './talk-line'
@@ -46,6 +46,9 @@ const message = (config: Config, image?: string) => ({
   },
 })
 
+const lightOf = (state: string | undefined) =>
+  state === 'on' ? true : state === 'off' ? false : null
+
 export const startRealDoor = (config: Config, db: Db, log: Log) => {
   const secrets = loadSecrets(db)
   const hub =
@@ -79,9 +82,10 @@ export const startRealDoor = (config: Config, db: Db, log: Log) => {
     ? connectHomeAssistant({
         url: config.HOME_ASSISTANT_URL,
         token: secrets.homeAssistantToken,
-        entities: [config.RING_ENTITY, config.LOCK_ENTITY].filter(Boolean),
+        entities: [config.RING_ENTITY, config.LOCK_ENTITY, config.LIGHT_ENTITY].filter(Boolean),
         onStates: (states, before) => {
           door.setLock(lockStateOf(states.get(config.LOCK_ENTITY)))
+          door.setLight(lightOf(states.get(config.LIGHT_ENTITY)))
           if (isRing(before.get(config.RING_ENTITY), states.get(config.RING_ENTITY))) ring()
         },
         onProblem: (problem) => log.warn(problem),
@@ -99,6 +103,15 @@ export const startRealDoor = (config: Config, db: Db, log: Log) => {
       recent: () => recentActivity(db, 20),
     },
   )
+
+  const switchLight: LightDriver = async (on) => {
+    if (!homeAssistant) throw new Error('Home Assistant is not set up')
+    await homeAssistant.call({
+      domain: 'light',
+      service: on ? 'turn_on' : 'turn_off',
+      entity: config.LIGHT_ENTITY,
+    })
+  }
 
   const notify = (image?: string) =>
     Promise.all(
@@ -122,6 +135,7 @@ export const startRealDoor = (config: Config, db: Db, log: Log) => {
 
   return {
     door,
+    switchLight,
     go2rtc,
     talk,
     snapshot: snapshots.get,

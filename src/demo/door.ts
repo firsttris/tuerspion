@@ -15,6 +15,7 @@ export const createDemoDoor = (moveMs = 1500): Door => {
     await Bun.sleep(moveMs)
     door.setLock(done)
   }, 'locked')
+  door.setLight(false)
   door.ring()
   return door
 }

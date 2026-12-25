@@ -5,6 +5,9 @@ import type { Activity } from '~/db/store'
 /** Moves the lock; rejects when it did not work */
 export type LockDriver = (action: DoorAction) => Promise<void>
 
+/** Switches the lamp; rejects when it did not work */
+export type LightDriver = (on: boolean) => Promise<void>
+
 export type ActivityLog = {
   add: (entry: Omit<Activity, 'id'>) => void
   recent: () => Activity[]
@@ -30,6 +33,8 @@ export const createDoor = (
   const listeners = new Set<() => void>()
   let lock = initial
   let lastRing: number | null = null
+  /** null: there is no lamp, or it cannot be reached */
+  let light: boolean | null = null
   let busy = false
 
   const changed = () => {
@@ -41,10 +46,15 @@ export const createDoor = (
   }
 
   return {
-    view: () => ({ lock, activity: log.recent(), lastRing, now: now() }),
+    view: () => ({ lock, light, activity: log.recent(), lastRing, now: now() }),
     setLock: (state: LockState) => {
       if (state === lock) return
       lock = state
+      changed()
+    },
+    setLight: (on: boolean | null) => {
+      if (on === light) return
+      light = on
       changed()
     },
     ring: () => {

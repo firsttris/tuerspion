@@ -4,6 +4,7 @@ import { Lock, LockOpen, Settings } from 'lucide-react'
 import { ActivityList } from '~/components/activity-list'
 import { DemoPicture, LivePicture, PictureFrame } from '~/components/door-picture'
 import { lockLabel } from '~/components/labels'
+import { LightButton } from '~/components/light-button'
 import { SlideToOpen } from '~/components/slide-to-open'
 import { TalkButton } from '~/components/talk-button'
 import { Button } from '~/components/ui/button'
@@ -20,7 +21,7 @@ export const Route = createFileRoute('/')({
 
 function DoorPage() {
   useLiveDoor()
-  const { lock, lastRing, now, activity, demo, ready, picture, timeZone } =
+  const { lock, light, lastRing, now, activity, demo, ready, picture, timeZone } =
     useSuspenseQuery(doorQuery).data
   const talk = useTalk(demo)
   const ringing = isRinging(lastRing, now)
@@ -64,6 +65,7 @@ function DoorPage() {
         ) : (
           <DemoPicture ringing={demo && ringing} />
         )}
+        {light === null ? null : <LightButton on={light} />}
       </PictureFrame>
       <TalkButton talk={talk} />
       <SlideToOpen disabled={blocked} onOpen={() => command.mutate('open')} />

@@ -11,15 +11,17 @@ import { startRealDoor } from './real-door'
 
 type Parts = Pick<
   ReturnType<typeof startRealDoor>,
-  'door' | 'go2rtc' | 'talk' | 'snapshot' | 'ready' | 'homeAssistantConnected'
+  'door' | 'go2rtc' | 'talk' | 'snapshot' | 'ready' | 'homeAssistantConnected' | 'switchLight'
 >
 
 const start = () => {
   const config = loadConfig()
   const log = createLog(config.LOG_LEVEL)
   if (config.TUERSPION_DEMO) {
+    const door = createDemoDoor()
     const demo: Parts = {
-      door: createDemoDoor(),
+      door,
+      switchLight: async (on) => door.setLight(on),
       go2rtc: null,
       talk: null,
       snapshot: () => null,

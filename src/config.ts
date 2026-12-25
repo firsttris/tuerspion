@@ -13,6 +13,8 @@ const configSchema = z.object({
   HOME_ASSISTANT_URL: z.url().default('http://localhost:8123'),
   RING_ENTITY: z.string().default(''),
   LOCK_ENTITY: z.string().default(''),
+  /** The doorbell's lamp; without it the page has no light button */
+  LIGHT_ENTITY: z.string().default(''),
   /** Comma-separated: mobile_app_phone_one,mobile_app_phone_two */
   NOTIFY_SERVICES: z
     .string()

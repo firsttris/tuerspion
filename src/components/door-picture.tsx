@@ -58,7 +58,7 @@ export const LivePicture = ({ quiet }: { quiet: boolean }) => {
           <input
             type="range"
             aria-label={m.sound_volume()}
-            className="w-28 accent-(--brand)"
+            className="w-20 accent-(--brand)"
             min={0}
             max={MAX_VOLUME}
             value={volume}

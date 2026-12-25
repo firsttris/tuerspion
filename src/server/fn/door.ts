@@ -27,6 +27,12 @@ export const commandDoor = createServerFn({ method: 'POST' })
     return { ok }
   })
 
+export const switchLight = createServerFn({ method: 'POST' })
+  .validator(z.object({ on: z.boolean() }))
+  .handler(async ({ data }) => {
+    await getRuntime().current().switchLight(data.on)
+  })
+
 export const ringDemo = createServerFn({ method: 'POST' }).handler(() => {
   const { config, current } = getRuntime()
   if (config.TUERSPION_DEMO) current().door.ring()

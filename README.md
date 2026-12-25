@@ -17,6 +17,7 @@ browsers only hand out the microphone on a secure page. See [docker/Dockerfile](
 | `TUERSPION_URL` | where the phones open the app |
 | `HOME_ASSISTANT_URL` | default `http://localhost:8123` |
 | `RING_ENTITY`, `LOCK_ENTITY` | the doorbell's binary sensor and the lock |
+| `LIGHT_ENTITY` | the doorbell's lamp, optional |
 | `NOTIFY_SERVICES` | phones to tell, comma-separated: `mobile_app_my_phone` |
 | `TAPO_HUB`, `TAPO_DEVICE_ID` | the hub's address and the doorbell's id behind it |
 | `HOST`, `PORT`, `WEBRTC_PORT`, `DATA_DIR` | `0.0.0.0`, `8095`, `8555`, `/data` |
