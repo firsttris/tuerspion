@@ -1,7 +1,7 @@
 import { Volume2, VolumeX } from 'lucide-react'
 import { type ReactNode, useRef } from 'react'
 import { cn } from '~/lib/cn'
-import { useDoorSound } from '~/lib/door-sound'
+import { MAX_VOLUME, useDoorSound } from '~/lib/door-sound'
 import { useLivePicture } from '~/lib/live-picture'
 import { m } from '~/paraglide/messages.js'
 
@@ -36,7 +36,7 @@ export const PictureFrame = ({
 export const LivePicture = ({ quiet }: { quiet: boolean }) => {
   const video = useRef<HTMLVideoElement>(null)
   const { state, sound } = useLivePicture(video, true)
-  const { on, toggle } = useDoorSound(sound, quiet)
+  const { on, toggle, volume, changeVolume } = useDoorSound(sound, quiet)
   const Icon = on ? Volume2 : VolumeX
   return (
     <>
@@ -53,15 +53,28 @@ export const LivePicture = ({ quiet }: { quiet: boolean }) => {
           {state === 'loading' ? m.picture_loading() : m.picture_failed()}
         </p>
       )}
-      <button
-        type="button"
-        aria-pressed={on}
-        className="absolute right-3 bottom-3 flex min-h-11 items-center gap-2 rounded-full bg-black/60 px-4 text-sm text-white"
-        onClick={toggle}
-      >
-        <Icon size={18} aria-hidden="true" />
-        {on ? m.sound_on() : m.sound_off()}
-      </button>
+      <div className="absolute right-3 bottom-3 flex min-h-11 items-center gap-3 rounded-full bg-black/60 px-4 text-sm text-white">
+        {on ? (
+          <input
+            type="range"
+            aria-label={m.sound_volume()}
+            className="w-28 accent-(--brand)"
+            min={0}
+            max={MAX_VOLUME}
+            value={volume}
+            onChange={(event) => changeVolume(Number(event.target.value))}
+          />
+        ) : null}
+        <button
+          type="button"
+          aria-pressed={on}
+          className="flex min-h-11 items-center gap-2"
+          onClick={toggle}
+        >
+          <Icon size={18} aria-hidden="true" />
+          {on ? m.sound_on() : m.sound_off()}
+        </button>
+      </div>
     </>
   )
 }

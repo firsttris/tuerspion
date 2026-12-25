@@ -75,5 +75,6 @@
   "settings_home_assistant": "Home Assistant",
   "settings_home_assistant_use": "Ring signal, message and door lock",
   "settings_doorbell": "Tapo doorbell",
-  "settings_doorbell_use": "Live picture and talking"
+  "settings_doorbell_use": "Live picture and talking",
+  "sound_volume": "Volume"
 }
