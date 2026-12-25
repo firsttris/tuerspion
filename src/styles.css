@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@firsttris/design/fonts.css";
+@import "@firsttris/design/tokens.css";
+@import "@firsttris/design/base.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-control-line: var(--control-line);
+  --color-ink: var(--text);
+  --color-strong: var(--text-strong);
+  --color-muted: var(--muted);
+  --color-chip: var(--chip);
+  --color-hover: var(--btn-hover);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-err: var(--err);
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+}
+
+/* Slide to open: a range input, so it works with a finger, a mouse and the keyboard alike */
+.slide {
+  --thumb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0a43a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 17 5-5-5-5m7 10 5-5-5-5'/%3E%3C/svg%3E");
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.slide:disabled {
+  cursor: default;
+}
+.slide::-webkit-slider-thumb {
+  appearance: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--thumb-icon) center / 26px no-repeat var(--on-accent);
+}
+.slide::-moz-range-thumb {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--thumb-icon) center / 26px no-repeat var(--on-accent);
+}
