@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 
-/** The doorbell's microphone is quiet even at its loudest: about 14 dB more */
-const GAIN = 5
+/** The doorbell's microphone is quiet; much more than 6 dB mostly brings up noise and feedback */
+const GAIN = 2
+/** Below speech there is only rumble: wind, traffic, the housing */
+const LOW_CUT_HZ = 150
 
 /**
  * Plays the door's sound louder than a video element can. The compressor holds back what is loud
@@ -19,10 +21,13 @@ export const useDoorSound = (stream: MediaStream | null, quiet: boolean) => {
     }
     const context = new AudioContext()
     const gain = context.createGain()
+    const lowCut = context.createBiquadFilter()
+    lowCut.type = 'highpass'
+    lowCut.frequency.value = LOW_CUT_HZ
     const limiter = context.createDynamicsCompressor()
     limiter.threshold.value = -12
     limiter.ratio.value = 12
-    gain.connect(limiter).connect(context.destination)
+    gain.connect(lowCut).connect(limiter).connect(context.destination)
     setOutput({ context, gain })
   }
 
