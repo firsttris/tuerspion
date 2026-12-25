@@ -11,7 +11,7 @@ import { startRealDoor } from './real-door'
 
 type Parts = Pick<
   ReturnType<typeof startRealDoor>,
-  'door' | 'go2rtc' | 'talk' | 'snapshot' | 'ready'
+  'door' | 'go2rtc' | 'talk' | 'snapshot' | 'ready' | 'homeAssistantConnected'
 >
 
 const start = () => {
@@ -24,6 +24,7 @@ const start = () => {
       talk: null,
       snapshot: () => null,
       ready: { homeAssistant: true, hub: true },
+      homeAssistantConnected: () => true,
     }
     return {
       config,

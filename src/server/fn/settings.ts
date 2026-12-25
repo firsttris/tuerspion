@@ -6,21 +6,33 @@ import { hashPassword } from '~/server/auth'
 import { getRuntime } from '~/server/runtime'
 import { loadSecrets, saveSecrets } from '~/server/secrets'
 
+/** "stored" where the server cannot tell whether it works: the hub is only asked when needed */
+export type ConnectionStatus = 'connected' | 'stored' | 'problem' | 'missing'
+
 export const getSettings = createServerFn({ method: 'GET' }).handler(() => {
-  const { db } = getRuntime()
-  if (!db) return { people: ['Demo'], homeAssistantToken: true, tapoPassword: true }
-  const secrets = loadSecrets(db)
+  const { db, current } = getRuntime()
+  const secrets = db ? loadSecrets(db) : null
+  const has = (value: string | undefined) => !db || Boolean(value)
+  const homeAssistant: ConnectionStatus = has(secrets?.homeAssistantToken)
+    ? current().homeAssistantConnected()
+      ? 'connected'
+      : 'problem'
+    : 'missing'
+  const doorbell: ConnectionStatus = has(secrets?.tapoPassword) ? 'stored' : 'missing'
+  // Never the values themselves
   return {
-    people: listUsers(db).map((user) => user.name),
-    // Only whether there is one, never the value
-    homeAssistantToken: secrets.homeAssistantToken !== '',
-    tapoPassword: secrets.tapoPassword !== '',
+    people: db ? listUsers(db).map((user) => user.name) : ['Demo'],
+    homeAssistant,
+    doorbell,
   }
 })
 
 export const updateSecrets = createServerFn({ method: 'POST' })
   .validator(
-    z.object({ homeAssistantToken: z.string().max(1000), tapoPassword: z.string().max(200) }),
+    z.object({
+      homeAssistantToken: z.string().max(1000).optional(),
+      tapoPassword: z.string().max(200).optional(),
+    }),
   )
   .handler(async ({ data }) => {
     const { db, restart } = getRuntime()

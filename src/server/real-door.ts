@@ -126,6 +126,7 @@ export const startRealDoor = (config: Config, db: Db, log: Log) => {
     talk,
     snapshot: snapshots.get,
     ready: { homeAssistant: homeAssistant !== null, hub: hub !== null },
+    homeAssistantConnected: () => homeAssistant?.connected() ?? false,
     stop: async () => {
       homeAssistant?.stop()
       await go2rtc?.stop()

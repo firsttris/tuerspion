@@ -1,14 +1,14 @@
-import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
+import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import type { FormEvent } from 'react'
+import { ConnectionCard } from '~/components/connection-card'
 import { Button } from '~/components/ui/button'
 import { TextField } from '~/components/ui/field'
 import { MIN_PASSWORD } from '~/core/auth'
+import { settingsQuery } from '~/lib/settings-query'
 import { m } from '~/paraglide/messages.js'
-import { addPerson, getSettings, updateSecrets } from '~/server/fn/settings'
-
-const settingsQuery = queryOptions({ queryKey: ['settings'], queryFn: () => getSettings() })
+import { addPerson } from '~/server/fn/settings'
 
 export const Route = createFileRoute('/settings')({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
@@ -21,49 +21,6 @@ const fieldsOf = (event: FormEvent<HTMLFormElement>) => {
   event.preventDefault()
   const form = new FormData(event.currentTarget)
   return (name: string) => String(form.get(name) ?? '')
-}
-
-const storedHint = (stored: boolean) => (stored ? m.settings_stored() : m.settings_missing())
-
-function Connections() {
-  const settings = useSuspenseQuery(settingsQuery).data
-  const queryClient = useQueryClient()
-  const save = useMutation({
-    mutationFn: (data: { homeAssistantToken: string; tapoPassword: string }) =>
-      updateSecrets({ data }),
-    onSuccess: () => queryClient.invalidateQueries(),
-  })
-  return (
-    <form
-      className={CARD}
-      onSubmit={(event) => {
-        const field = fieldsOf(event)
-        save.mutate({ homeAssistantToken: field('token'), tapoPassword: field('tapo') })
-        event.currentTarget.reset()
-      }}
-    >
-      <h2 className="font-medium text-strong">{m.settings_connections()}</h2>
-      <TextField
-        name="token"
-        type="password"
-        label={m.settings_token()}
-        hint={`${storedHint(settings.homeAssistantToken)} ${m.settings_token_hint()}`}
-        autoComplete="off"
-      />
-      <TextField
-        name="tapo"
-        type="password"
-        label={m.settings_tapo()}
-        hint={storedHint(settings.tapoPassword)}
-        autoComplete="off"
-      />
-      <Button type="submit" disabled={save.isPending}>
-        {m.settings_save()}
-      </Button>
-      {save.isSuccess ? <p role="status">{m.settings_saved()}</p> : null}
-      {save.isError ? <p role="alert">{m.page_error()}</p> : null}
-    </form>
-  )
 }
 
 function People() {
@@ -108,19 +65,39 @@ function People() {
 }
 
 function SettingsPage() {
+  const { homeAssistant, doorbell } = useSuspenseQuery(settingsQuery).data
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
       <header className="flex items-center gap-2">
+        <h1 className="flex-1 font-semibold text-lg text-strong">{m.settings_title()}</h1>
         <Link
           to="/"
-          aria-label={m.settings_back()}
-          className="grid size-11 place-items-center text-ink"
+          className="flex min-h-11 items-center gap-2 rounded-xl bg-accent-fill px-4 font-medium text-on-accent no-underline"
         >
-          <ArrowLeft size={20} aria-hidden="true" />
+          <ArrowLeft size={18} aria-hidden="true" />
+          {m.settings_back()}
         </Link>
-        <h1 className="font-semibold text-lg text-strong">{m.settings_title()}</h1>
       </header>
-      <Connections />
+      <section aria-labelledby="connections" className={CARD}>
+        <h2 id="connections" className="font-medium text-strong">
+          {m.settings_connections()}
+        </h2>
+        <ConnectionCard
+          secret="homeAssistantToken"
+          status={homeAssistant}
+          title={m.settings_home_assistant()}
+          use={m.settings_home_assistant_use()}
+          label={m.settings_token()}
+          hint={m.settings_token_hint()}
+        />
+        <ConnectionCard
+          secret="tapoPassword"
+          status={doorbell}
+          title={m.settings_doorbell()}
+          use={m.settings_doorbell_use()}
+          label={m.settings_tapo()}
+        />
+      </section>
       <People />
       <form method="post" action="/auth/logout">
         <Button type="submit" className="w-full">

@@ -52,10 +52,7 @@
   "settings_token": "Zugriffstoken von Home Assistant",
   "settings_token_hint": "In Home Assistant: Profil → Sicherheit → Langlebige Zugriffstoken.",
   "settings_tapo": "Passwort des Tapo-Kontos",
-  "settings_stored": "Gespeichert. Leer lassen, um es zu behalten.",
-  "settings_missing": "Fehlt noch.",
   "settings_save": "Speichern und verbinden",
-  "settings_saved": "Gespeichert.",
   "settings_people": "Personen",
   "settings_add": "Person hinzufügen",
   "settings_logout": "Abmelden",
@@ -68,5 +65,15 @@
   "talk_failed": "Sprechen geht gerade nicht.",
   "talk_denied": "Das Mikrofon ist nicht freigegeben.",
   "talk_connecting": "Sprich los, der Ton folgt gleich …",
-  "unlock_confirm": "Tür wirklich aufschließen?"
+  "unlock_confirm": "Tür wirklich aufschließen?",
+  "status_connected": "Verbunden",
+  "status_stored": "Hinterlegt",
+  "status_problem": "Keine Verbindung",
+  "status_missing": "Fehlt noch",
+  "settings_change": "Ändern",
+  "settings_cancel": "Abbrechen",
+  "settings_home_assistant": "Home Assistant",
+  "settings_home_assistant_use": "Klingelsignal, Nachricht und Türschloss",
+  "settings_doorbell": "Tapo-Klingel",
+  "settings_doorbell_use": "Livebild und Sprechen"
 }

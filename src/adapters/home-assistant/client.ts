@@ -147,5 +147,5 @@ export const connectHomeAssistant = (options: HomeAssistantOptions) => {
     })
 
   open()
-  return { call, stop, states: () => states }
+  return { call, stop, connected: () => ready }
 }

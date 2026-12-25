@@ -52,10 +52,7 @@
   "settings_token": "Home Assistant access token",
   "settings_token_hint": "In Home Assistant: profile → Security → Long-lived access tokens.",
   "settings_tapo": "Password of the Tapo account",
-  "settings_stored": "Stored. Leave empty to keep it.",
-  "settings_missing": "Still missing.",
   "settings_save": "Save and connect",
-  "settings_saved": "Saved.",
   "settings_people": "People",
   "settings_add": "Add a person",
   "settings_logout": "Sign out",
@@ -68,5 +65,15 @@
   "talk_failed": "Talking does not work right now.",
   "talk_denied": "The microphone is not allowed.",
   "talk_connecting": "Speak, the sound follows shortly …",
-  "unlock_confirm": "Really unlock the door?"
+  "unlock_confirm": "Really unlock the door?",
+  "status_connected": "Connected",
+  "status_stored": "Stored",
+  "status_problem": "No connection",
+  "status_missing": "Still missing",
+  "settings_change": "Change",
+  "settings_cancel": "Cancel",
+  "settings_home_assistant": "Home Assistant",
+  "settings_home_assistant_use": "Ring signal, message and door lock",
+  "settings_doorbell": "Tapo doorbell",
+  "settings_doorbell_use": "Live picture and talking"
 }
