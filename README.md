@@ -104,13 +104,19 @@ into a printed front, the original back lid with the battery stays.
 
 <img src="docs/housing-exploded.png" alt="Exploded view: front plate, light window, name plate, button and body" width="380">
 
-- 95 × 152 × 35.7 mm, printed on a Creality K1C, sliced with Creality Print. PLA for test prints, PETG
-  or ASA outdoors.
-- A large rectangular button and the name plate in a second colour. The old switch sits behind the button.
+- 95 × 152 × 31.8 mm, printed on a Creality K1C, sliced with Creality Print. The first complete print, in PLA,
+  fits: boards, connectors, lid, button and front.
+- For outdoors: ASA in two colours, the light plate in clear PETG.
+- The button is a unit of its own with the original switch board, silicone cap and springs. Four push-in pins
+  hold it, no screws.
+- Name and bell are separate pieces in a second colour, set flush into the surface.
+- One transparent plate serves light, infrared LEDs and light sensor.
 - No opening for the motion sensor: without its lens it is useless. The sensor stays on the board.
-- The light board moves 18.5 mm up, into the space the motion sensor leaves.
 - The speaker faces down, as in the original.
 - Battery power for now, a cable later.
+
+**Files:** [housing/](housing/) has the OpenSCAD sources and the parts as STL, with instructions for printing and
+assembly. The name on the front is a parameter.
 
 > [!CAUTION]
 > **Never put 5 V on the four battery contacts.** The cell has 3.6 to 4.2 V and the pinout is unknown.
@@ -124,12 +130,15 @@ into a printed front, the original back lid with the battery stays.
 4. **Two small supports let the light board wobble.** Now it lies on a flat area, two pins go through
    its holes, and hot glue holds it.
 5. **The microphone tube needs 7.8 mm.** 6.8 was about 1 mm too tight.
-6. **The camera should end flush with the front plate**, rather a little out than in, or the edge of
-   the hole shows in the picture.
-7. **The infrared LEDs need no visible holes.** The original black front has none there, so its plastic
-   lets infrared through. Not every black filament does: hold a TV remote behind a 0.6 mm sample and
-   look through a phone camera.
-8. **The light sensor does need its small opening**, with a clear window in front.
+6. **The motion sensor is about 10 mm high** and rested on the light board, so the main board sat too high. The
+   light board had to move out from under it.
+7. **Plug the lid and the main board together and measure that.** It settled in one go how deep everything
+   sits, after two prints where the connector between them did not reach.
+8. **The lid needs the lip of the original shell.** It presses into the orange seal.
+9. **The infrared LEDs get clear windows.** The original black front lets infrared through, ordinary black
+   filament often does not.
+10. **Copy the original button.** Our own ideas for holding switch, cap and springs were all worse.
+11. **Do not change what a test print has confirmed.** It cost us several prints.
 
 <details>
 <summary><b>Measurements of the original, in millimetres</b></summary>
@@ -143,27 +152,32 @@ original shell.
 | Back lid | rim 4.9 thick, battery tray reaches 18.9 into the shell |
 | Six lid screws | x ±21.75 / ±23.2 / ±21.75 at y 5.3 / 55.4 / 140.4, core hole 1.8 |
 | Main board posts | A at −17.6 / 9.7, B at 20.5 / 48.3, 54.2 apart |
-| Shell rim to top of these posts | 15 to 16; fixes where the battery contacts sit |
+| Lip of the shell to top of these posts | 13.3 in the housing that fits; our caliper reading of 15 to 16 was too much |
 | Main board to front of the lens | about 14.8 |
+| Back of the lid to main board, plugged together | 17.2 |
+| Seal in the lid | 1 below the edge, white rim outside 2 wide |
+| Motion sensor | about 10 above the main board |
 | Microphone, camera, green LED | y 7.5, 23.2, 38.2 |
 | Motion sensor, light sensor, light window | y 54.0, 73.7, 96.5 |
 | Light window | 44.6 × 8.7 |
 | Light board | 43.4 × 29.9, two holes 3.2 wide, 38.1 apart, 8 above the LED row |
 | Infrared LEDs | 26 apart, 10.4 above the LED row |
 | Light sensor | 22.8 above the LED row |
-| Switch board | 14.4 × 6.3, two holes 2.0 wide, offset 11.2 × 3.0 |
+| Switch board | 14.5 × 7.7, two holes, offset 11.1 × 4.0 |
+| Silicone cap of the button | 22.0 × 14.3 |
 | Speaker, microphone | 15.2 × 24 × 4.4; ø 5.9, with its rubber ring 6.6 |
 
 </details>
 
 ### Still open
 
-- [ ] Does the ribbon cable between the boards reach without a kink?
-- [ ] Do the spring contacts meet the battery tray with the lid on?
-- [ ] Height of the switch above its board; it only affects the button
-- [ ] Solder the microphone cable (red to the printed "+") and measure the switch
-- [ ] Infrared test with the black filament, and night vision without glare
-- [ ] Print the full housing, then test picture, sound and rain
+- [x] Print the full housing: everything fits
+- [x] Lamp works again; the ribbon cable has to sit perfectly straight in both connectors
+- [ ] The microphone hisses since its wires were soldered again: check polarity and joints, or replace the capsule
+- [ ] Try a larger speaker (Visaton K 20.40, 8 Ω); it needs its own space in the housing
+- [ ] Night vision without glare through the printed windows
+- [ ] Print in ASA; it shrinks more than PLA, so test the fit of the lid first
+- [ ] Rain
 - [ ] Try the lock commands, standing at the door
 
 ## FAQ
@@ -203,7 +217,7 @@ Do not open the page to the internet.
 <details>
 <summary><b>Where are the CAD files?</b></summary>
 
-Not in this repository yet. They follow once the full housing is printed and fits.
+In [housing/](housing/), as OpenSCAD sources and STL.
 </details>
 
 ## Development
