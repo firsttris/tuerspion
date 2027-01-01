@@ -9,7 +9,7 @@ RUN bun install --frozen-lockfile
 COPY . .
 RUN bun run build
 
-FROM docker.io/alexxit/go2rtc:1.10.0 AS go2rtc
+FROM docker.io/alexxit/go2rtc:1.11.0 AS go2rtc
 
 FROM docker.io/oven/bun:1.5-alpine
 WORKDIR /app
